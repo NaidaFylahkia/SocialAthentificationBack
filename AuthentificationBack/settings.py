@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',          # comptes sociaux (OAuth)
     'allauth.socialaccount.providers.google',
     'allauth.socialaccount.providers.facebook',
-    'allauth.socialaccount.providers.linkedin',
+    'allauth.socialaccount.providers.linkedin_oauth2',
 
     'accounts',                       # ton application
 ]
@@ -59,7 +59,7 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',  # REQUIS sinon allauth lève une erreur
 ]
 
-ROOT_URLCONF = 'AuthentifcationBack.urls'
+ROOT_URLCONF = 'AuthentificationBack.urls'
 
 TEMPLATES = [
     {
@@ -76,7 +76,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'AuthentifcationBack.wsgi.application'
+WSGI_APPLICATION = 'AuthentificationBack.wsgi.application'
 
 # ── Base de données ───────────────────────────────────────────────────────
 # DB_ENGINE dans .env = 'django.db.backends.postgresql' OU 'django.db.backends.mysql'
@@ -124,13 +124,29 @@ SIMPLE_JWT = {
 }
 
 # ── dj-rest-auth ──────────────────────────────────────────────────────────
-REST_USE_JWT = True  # utiliser JWT au lieu des sessions pour /login et /register
+REST_AUTH = {
+    'USE_JWT':              True,
+    'JWT_AUTH_HTTPONLY':    False,
+    'REGISTER_SERIALIZER':  'accounts.serializers.RegisterSerializer',
+}
 
 # ── allauth ───────────────────────────────────────────────────────────────
 ACCOUNT_EMAIL_REQUIRED        = True
 ACCOUNT_USERNAME_REQUIRED     = False   # identifiant = email (pas de username)
 ACCOUNT_AUTHENTICATION_METHOD = 'email'
 ACCOUNT_EMAIL_VERIFICATION    = 'none'  # passer à 'mandatory' en production
+
+# ── allauth ───────────────────────────────────────────────────────────────
+ACCOUNT_EMAIL_REQUIRED            = True
+ACCOUNT_USERNAME_REQUIRED         = False
+ACCOUNT_AUTHENTICATION_METHOD     = 'email'
+ACCOUNT_EMAIL_VERIFICATION        = 'none'
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None   # ← clé qui corrige l'erreur
+ACCOUNT_LOGIN_METHODS   = {'email'}                              # connexion par email uniquement
+ACCOUNT_SIGNUP_FIELDS   = ['email*', 'password1*', 'password2*'] # champs requis à l'inscription
+                                                                  # le * = champ obligatoire
+
+
 
 # ── Providers OAuth ───────────────────────────────────────────────────────
 SOCIALACCOUNT_PROVIDERS = {
