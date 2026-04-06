@@ -15,6 +15,15 @@ DEBUG = True  # mettre False en production
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
+# Autorise uniquement ton front React en développement
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173',   # port par défaut de Vite
+    'http://localhost:3000',
+]
+
+# Permet d'envoyer les cookies si nécessaire
+CORS_ALLOW_CREDENTIALS = True
+
 # ── Applications installées ───────────────────────────────────────────────
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -43,12 +52,14 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.linkedin_oauth2',
 
     'accounts',                       # ton application
+    'corsheaders',
 ]
 
 SITE_ID = 1  # ID du site dans la table django_site (requis par allauth)
 
 # ── Middleware ────────────────────────────────────────────────────────────
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -57,6 +68,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',  # REQUIS sinon allauth lève une erreur
+
 ]
 
 ROOT_URLCONF = 'AuthentificationBack.urls'
