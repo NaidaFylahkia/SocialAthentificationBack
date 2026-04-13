@@ -14,6 +14,11 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+import os
+from datetime import timedelta
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # Quick-start development settings - unsuitable for production
@@ -37,7 +42,86 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',          # requis par allauth
+
+    # Packages tiers
+    'rest_framework',                # Django REST Framework
+    'rest_framework.authtoken',      # tokens simples (utilisé par dj-rest-auth en interne)
+    'dj_rest_auth',                  # endpoints /login, /logout, /register prêts à l'emploi
+    'dj_rest_auth.registration',     # ajoute l'endpoint /register
+
+    'allauth',                       # moteur OAuth principal
+    'allauth.account',               # gestion des comptes locaux
+    'allauth.socialaccount',         # gestion des comptes sociaux (OAuth)
+    'allauth.socialaccount.providers.google',    # fournisseur Google
+    'allauth.socialaccount.providers.facebook',  # fournisseur Facebook
+    'allauth.socialaccount.providers.linkedin',  # fournisseur LinkedIn
+
+    'accounts',                      # ton app locale
 ]
+SITE_ID = 1  # requis par allauth pour identifier le site courant
+
+# ── DRF : utiliser JWT par défaut ─────────────────────────────────────────
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        # Chaque requête cherche un token JWT dans l'en-tête Authorization
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        # Par défaut toutes les routes nécessitent un token valide
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+# ── SimpleJWT : durées de vie des tokens ─────────────────────────────────
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME':  timedelta(minutes=60),  # expire après 1h
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),       # expire après 7 jours
+    'ROTATE_REFRESH_TOKENS':  True,   # chaque refresh génère un nouveau refresh token
+    'BLACKLIST_AFTER_ROTATION': True, # l'ancien refresh token devient invalide
+    'AUTH_HEADER_TYPES': ('Bearer',), # format attendu : "Authorization: Bearer <token>"
+}
+
+# ── dj-rest-auth : dire d'utiliser JWT (pas les sessions) ─────────────────
+REST_USE_JWT = True
+
+# ── allauth : configuration du comportement des comptes ──────────────────
+ACCOUNT_EMAIL_REQUIRED      = True
+ACCOUNT_USERNAME_REQUIRED   = False  # on se connecte par email, pas par username
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
+ACCOUNT_EMAIL_VERIFICATION  = 'none'  # 'mandatory' en production pour forcer la vérification
+
+# ── allauth social : configuration des providers OAuth ───────────────────
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'SCOPE': ['profile', 'email'],   # données demandées à Google
+        'AUTH_PARAMS': {'access_type': 'online'},
+        'APP': {
+            'client_id':     os.getenv('GOOGLE_CLIENT_ID'),
+            'secret':        os.getenv('GOOGLE_CLIENT_SECRET'),
+            'key':           '',
+        }
+    },
+    'facebook': {
+        'METHOD': 'oauth2',
+        'SCOPE': ['email', 'public_profile'],
+        'FIELDS': ['id', 'email', 'name', 'picture'],
+        'APP': {
+            'client_id': os.getenv('FACEBOOK_APP_ID'),
+            'secret':    os.getenv('FACEBOOK_APP_SECRET'),
+            'key':       '',
+        }
+    },
+    'linkedin': {
+        'SCOPE': ['r_liteprofile', 'r_emailaddress'],
+        'PROFILE_FIELDS': ['id', 'firstName', 'lastName', 'emailAddress'],
+        'APP': {
+            'client_id': os.getenv('LINKEDIN_CLIENT_ID'),
+            'secret':    os.getenv('LINKEDIN_CLIENT_SECRET'),
+            'key':       '',
+        }
+    },
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
