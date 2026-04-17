@@ -9,6 +9,8 @@ from allauth.socialaccount.providers.facebook.views import FacebookOAuth2Adapter
 from allauth.socialaccount.providers.linkedin_oauth2.views import LinkedInOAuth2Adapter
 from allauth.socialaccount.providers.oauth2.client  import OAuth2Client
 from dj_rest_auth.registration.views import SocialLoginView
+from django.shortcuts import redirect
+import os
 
 from .serializers import UserSerializer, RegisterSerializer
 
@@ -82,7 +84,11 @@ class LogoutView(APIView):
 class GoogleLoginView(SocialLoginView):
     adapter_class = GoogleOAuth2Adapter
     client_class  = OAuth2Client
-    callback_url  = 'http://localhost:3000/auth/google/callback'
+    # ← retire callback_url, inutile en mode access_token
+
+    def post(self, request, *args, **kwargs):
+        print(">>> BODY REÇU :", request.data)
+        return super().post(request, *args, **kwargs)
 
 
 class FacebookLoginView(SocialLoginView):
@@ -91,7 +97,25 @@ class FacebookLoginView(SocialLoginView):
     callback_url  = 'http://localhost:3000/auth/facebook/callback'
 
 
+class LinkedInInitView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        client_id = os.getenv("LINKEDIN_CLIENT_ID")
+        callback_url = "http://localhost:5173/auth/linkedin/callback"
+        scope = "openid profile email"  # ← nouveaux scopes, PAS r_liteprofile
+
+        linkedin_auth_url = (
+            f"https://www.linkedin.com/oauth/v2/authorization"
+            f"?response_type=code"
+            f"&client_id={client_id}"
+            f"&redirect_uri={callback_url}"
+            f"&scope={scope}"
+        )
+        return redirect(linkedin_auth_url)
+
+
 class LinkedInLoginView(SocialLoginView):
     adapter_class = LinkedInOAuth2Adapter
     client_class  = OAuth2Client
-    callback_url  = 'http://localhost:3000/auth/linkedin/callback'
+    callback_url  = 'http://localhost:5173/auth/linkedin/callback' 

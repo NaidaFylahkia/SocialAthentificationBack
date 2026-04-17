@@ -18,10 +18,7 @@ ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 # Autorise uniquement ton front React en développement
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',   # Vite par défaut
-    'http://localhost:5174',   # Vite si 5173 est occupé
-    'http://localhost:3000',   # CRA
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:3000',
+    'http://localhost:5173',
 ]
 
 CORS_ALLOW_HEADERS = [
@@ -39,10 +36,7 @@ CORS_ALLOW_HEADERS = [
 
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',   # Vite par défaut
-    'http://localhost:5174',   # Vite si 5173 est occupé
-    'http://localhost:3000',   # CRA
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:3000',
+    'http://localhost:5173', 
 ]
 
 # Permet d'envoyer les cookies si nécessaire
