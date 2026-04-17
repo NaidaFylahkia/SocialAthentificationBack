@@ -17,8 +17,32 @@ ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 # Autorise uniquement ton front React en développement
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',   # port par défaut de Vite
-    'http://localhost:3000',
+    'http://localhost:5173',   # Vite par défaut
+    'http://localhost:5174',   # Vite si 5173 est occupé
+    'http://localhost:3000',   # CRA
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:3000',
+]
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
+
+
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:5173',   # Vite par défaut
+    'http://localhost:5174',   # Vite si 5173 est occupé
+    'http://localhost:3000',   # CRA
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:3000',
 ]
 
 # Permet d'envoyer les cookies si nécessaire
