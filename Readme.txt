@@ -51,6 +51,13 @@ LINKEDIN_CLIENT_SECRET=xxx
 
 
 
+-------\\-----
+env de front:
+VITE_API_URL=http://localhost:8000/api
+VITE_GOOGLE_CLIENT_ID=**********
+
+
+
 
 Avantages :
 
