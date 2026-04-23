@@ -199,9 +199,9 @@ SOCIALACCOUNT_PROVIDERS = {
             'key':       '',
         }
     },
-    'linkedin': {
-        'SCOPE':          ['r_liteprofile', 'r_emailaddress'],
-        'PROFILE_FIELDS': ['id', 'firstName', 'lastName', 'emailAddress'],
+    # ← scopes OpenID modernes (plus r_liteprofile)
+    'linkedin_oauth2': {
+        'SCOPE': ['openid', 'profile', 'email'],
         'APP': {
             'client_id': os.getenv('LINKEDIN_CLIENT_ID'),
             'secret':    os.getenv('LINKEDIN_CLIENT_SECRET'),
@@ -209,6 +209,7 @@ SOCIALACCOUNT_PROVIDERS = {
         }
     },
 }
+
 
 # ── Validation des mots de passe ──────────────────────────────────────────
 AUTH_PASSWORD_VALIDATORS = [

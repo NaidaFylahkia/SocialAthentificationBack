@@ -182,6 +182,10 @@ JWT
 
 
 
+-----------------------------========------------------------
+-----------------------------========------------------------
+-----------------------------========------------------------
+
 
 Pour avoir :
 LINKEDIN_CLIENT_ID=*******
@@ -191,7 +195,15 @@ il faut créer un app avec linkedin(avant tout créer une page
 ajouter dans "Authorized redirect URLs for your app" le callback dans la code views)
 
 
+Activer : "Sign In with LinkedIn using OpenID Connect" dans products"
+ajouter : Authorized redirect URLs for your app "http://localhost:5173/auth/linkedin/callback"
 
+
+
+
+-----------------------------========------------------------
+-----------------------------========------------------------
+-----------------------------========------------------------
 Pour avoir :
 GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=xxx
@@ -266,15 +278,9 @@ Choisis :
 Configure :
 ✔ Authorized JavaScript origins
 http://localhost:5173
-http://localhost:5174
+
 ✔ Authorized redirect URIs
 
 👉 IMPORTANT (selon ton flow)
 
 http://localhost:5173/auth/google/callback
-http://localhost:5174/auth/google/callback
-
-
-
-
-
